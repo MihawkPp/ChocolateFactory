@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package pkg15.pkg09.pkg2025;
 
 /**
@@ -14,46 +10,65 @@ public class Boiler {
     private boolean vacio;
     private boolean resistenciaApagada; 
     
-    private Boiler(boolean vacio, boolean resistenciaApagada) {
-        this.vacio = vacio;
-        this.resistenciaApagada = resistenciaApagada;
+    private Boiler() {
+        this.vacio = true;
+        this.resistenciaApagada = true;
     }
     
-    public static Boiler crearMyClass() {
+    public static Boiler getInstance() {
         if (instance == null) {
             System.out.println("Se ha creado un boiler vacio con resistencia apagada\n");
-            instance = new Boiler(true, true);
+            instance = new Boiler();
             return instance;
         }
-        System.out.println("paila perrito no hicimos fue nada\n");
+        System.out.println("ya existe un boiler\n");
         return instance;
     }
 
-    public void llenarBoiler(Boiler boiler) {
-        if(boiler.vacio && boiler.resistenciaApagada) {
-            boiler.vacio = false;
+    public void llenarBoiler() {
+        if(this.vacio && this.resistenciaApagada) {
+            this.vacio = false;
             System.out.println("Se ha llenado el boiler de la mezcla\n");
         } else {
             System.out.println("No cumple con los requisitos para llenar el booiler\n");
+            if (!this.vacio) {
+                System.out.println("El boiler ya está lleno");
+            }
+            if (!this.resistenciaApagada) {
+                System.out.println("La resistencia está encendida");
+            }
         }
     }
     
-    public void iniciarBoiler(Boiler boiler) {
-        if((!boiler.vacio) && boiler.resistenciaApagada) {
+    public void iniciarBoiler() {
+        if((!this.vacio) && this.resistenciaApagada) {
             System.out.println("Se ha iniciado el proceso de mezcla\n");
-            boiler.resistenciaApagada = false;
+            this.resistenciaApagada = false;
         } else {
             System.out.println("No cumple con los requisitos para iniciar el proceso de mezcla\n");
+            if (this.vacio) {
+                System.out.println("   - El boiler está vacío");
+            }
+            if (!this.resistenciaApagada) {
+                System.out.println("   - La resistencia ya está encendida");
+            }
         }
     }
     
-    public void vaciarBoiler(Boiler boiler) {
-        if((!boiler.vacio) && (!boiler.resistenciaApagada)) {
-            boiler.vacio = true;
-            boiler.resistenciaApagada = true;
+    public void vaciarBoiler() {
+        if((!this.vacio) && (!this.resistenciaApagada)) {
+            this.vacio = true;
+            this.resistenciaApagada = true;
             System.out.println("Se ha vaciado el boiler\n");
         } else {
-            System.out.println("No cumple con los requisitos para vaciar el boiler\n");
+            System.out.println("No cumple con los requisitos para iniciar el proceso de mezcla\n");
+            if (this.vacio) {
+                System.out.println("   - El boiler ya está vacío");
+            }
+            if (this.resistenciaApagada) {
+                System.out.println("   - La resistencia está apagada");
+            }
+
         }
     }
     
